@@ -33,6 +33,9 @@ void WRITE_LCD_CMD(u8 cmd)
 
 void Init_LCD(void)
 {
+	// select gpio functionality
+	PINSEL0 &= ~0xC000FFFF;
+	PINSEL1 &= ~(3<<0);
 	// cfg p0.8 to p0.15 LCD data pin as o/p
 	WRITEBYTE(IODIR0, LCD_DATA, 0XFF);
 

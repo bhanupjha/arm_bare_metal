@@ -1,5 +1,5 @@
 //#include "can.h"
-#include "LCDCAN_defines.h"
+//#include "LCDCAN_defines.h"
 #include "LCD.h"
 
 //CANF rxF;
