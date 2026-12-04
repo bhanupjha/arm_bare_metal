@@ -1,8 +1,8 @@
 // LCD pin define
-#define LCD_DATA 0	 // p0.0 to p0.8
-#define LCD_RS 15   // p1.15
-#define LCD_RW 17    // p1.17
-#define LCD_EN 16   // p1.16
+#define LCD_DATA 0	 // p0.0 to p0.7
+#define LCD_RS 15   // p0.15
+//#define LCD_RW 17    // p0.17
+#define LCD_EN 16   // p0.16
 
 // LCD commands
 #define CLEAR_LCD 0x01
