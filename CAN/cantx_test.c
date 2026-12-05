@@ -1,4 +1,5 @@
 #include "can.h"
+#include "delay_header.h"
 
 int main()
 {
@@ -13,5 +14,6 @@ int main()
 	{
 		txF.data[0] = 65;
 		CAN1_TX(txF);
+		delay_ms(2000);
 	}
 }

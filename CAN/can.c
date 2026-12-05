@@ -13,6 +13,9 @@ void Init_CAN1(void)
 	PINSEL1 &= ~(3<<18);
 	PINSEL1 &= ~(1<<18);
 
+	PINSEL1 |= 0x15410000;
+	PINSEL1 |= 0x15440000;
+
 	// cfg cxMOD for reset mode
 	C1MOD |= 1<<RM_BIT;
 

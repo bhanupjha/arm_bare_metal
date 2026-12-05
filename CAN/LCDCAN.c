@@ -8,9 +8,6 @@
 
 void WRITE_LCD_CMD(u8 cmd)
 {
-	// perform write operation (rw=0)
-//	SCLRBIT(IOCLR0, LCD_RW);
-
 	// select command register (rs=0)
 	SCLRBIT(IOCLR0, LCD_RS);
 
@@ -39,26 +36,27 @@ void Init_LCD(void)
 	// cfg p0.8 to p0.15 LCD data pin as o/p
 	WRITEBYTE(IODIR0, LCD_DATA, 0XFF);
 
-	// cfg P0.16(rs), P0.17 (rw) and P0.18(en) as o/p
+	// cfg P0.15(rs), P0.16(rw) as o/p
 	SETBIT(IODIR0, LCD_RS);
-//	SETBIT(IODIR0, LCD_RW);
 	SETBIT(IODIR0, LCD_EN);
 
-	delay_ms(5);
-	//tdelay_ms(5);
+	IOCLR0 = (1<<LCD_RS) | (1<<LCD_EN);
+
+	delay_ms(20);
 
 	WRITE_LCD_CMD(MODE_8BIT_1LINE);
 	delay_ms(5);
 	//tdelay_ms(5);
 	WRITE_LCD_CMD(MODE_8BIT_1LINE);
-	delay_ms(100);
+	delay_ms(1);
 	//tdelay_ms(100);
 	WRITE_LCD_CMD(MODE_8BIT_1LINE);
 
 	WRITE_LCD_CMD(MODE_8BIT_2LINE);
-	WRITE_LCD_CMD(DISP_ON_CUR_OFF);
+	WRITE_LCD_CMD(Disp_OFF);
 	WRITE_LCD_CMD(CLEAR_LCD);
 	WRITE_LCD_CMD(SHIFT_CUR_RIGHT);
+	WRITE_LCD_CMD(DISP_ON_CUR_OFF);
 
 }
 

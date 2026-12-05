@@ -400,6 +400,11 @@
               <FileType>1</FileType>
               <FilePath>.\can.c</FilePath>
             </File>
+            <File>
+              <FileName>delay.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Common\delay.c</FilePath>
+            </File>
           </Files>
         </Group>
       </Groups>
